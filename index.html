@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sukoon</title>
+<meta name="description" content="Sukoon — devotional aur meditation dhun">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--gold:#111;--gold2:#111;--bg:#fff;--card:#fff;--line:#e9e9e9;--txt:#111;--mut:#707070}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+header{padding:22px 18px 8px;text-align:center}
+.logo{font-size:15px;letter-spacing:6px;color:#c9a227}
+h1{font-size:44px;letter-spacing:10px;font-weight:800;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#9a741f);-webkit-background-clip:text;background-clip:text;color:transparent}
+main{max-width:560px;margin:0 auto;padding:10px 16px 170px}
+.page{display:none}.page.on{display:block}
+h2{font-size:20px;margin:18px 0 12px}
+.row{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.row:active{transform:scale(.99)}
+.art{width:62px;height:62px;border-radius:14px;flex:0 0 62px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t span{color:var(--mut);font-size:13px}
+.iconbtn{background:none;border:0;color:var(--mut);font-size:22px;padding:8px;cursor:pointer}
+.iconbtn.liked{color:#ff4d6d}
+.playbtn{width:44px;height:44px;border-radius:50%;border:0;background:#111;color:#fff;font-size:18px;cursor:pointer;flex:0 0 44px}
+input[type=search]{width:100%;padding:15px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:#111;font-size:16px;outline:none}
+.empty{color:var(--mut);text-align:center;padding:40px 0}
+.plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.plan b{font-size:18px}.plan .price{font-size:36px;font-weight:800;color:#111;margin:6px 0 2px}
+.plan .per{color:var(--mut);font-size:13px;margin-bottom:14px}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay a{text-align:center;text-decoration:none;color:#fff;font-weight:700;padding:13px 6px;border-radius:14px;background:#111;font-size:15px}
+.pay a.alt{background:#fff;color:#111;border:1px solid var(--line)}
+#mini{position:fixed;left:12px;right:12px;bottom:86px;max-width:536px;margin:0 auto;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:18px;padding:10px 14px;display:none;align-items:center;gap:12px;z-index:30;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+#mini.on{display:flex}#mini b{flex:1;font-size:15px}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:10px 2px 12px;font-size:11px;cursor:pointer}
+nav button .ic{display:block;font-size:20px;margin-bottom:3px}
+nav button.on{color:var(--gold2)}
+.dlbtn{background:#111;color:#fff;border:0;font-weight:700;padding:11px 16px;border-radius:14px;cursor:pointer;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.card b{font-size:16px}.card p{color:var(--mut);font-size:13px;margin-top:6px;line-height:1.5}
+.field{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;color:#111;font-size:16px;outline:none;margin-top:10px}
+.field:focus{border-color:#111}
+.goldbtn{width:100%;padding:14px;border:0;border-radius:14px;background:#111;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:12px}
+.ghostbtn{width:100%;padding:13px;border-radius:14px;background:#fff;color:#111;border:1px solid var(--line);font-weight:700;font-size:14px;cursor:pointer;margin-top:10px}
+.msg{font-size:13px;margin-top:10px;min-height:18px}.msg.err{color:#dc2626}.msg.ok{color:#15803d}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat span{color:var(--mut);font-size:12px;display:block}.stat b{font-size:24px;color:#111}
+.order{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:#fafafa}
+.order small{color:var(--mut);display:block;margin-top:3px;word-break:break-all}
+.order .acts{display:flex;gap:8px;margin-top:10px}
+.order .acts button{flex:1;padding:10px;border-radius:11px;border:0;font-weight:700;cursor:pointer}
+.approve{background:#1f7a3d;color:#fff}.reject{background:#7a1f2d;color:#fff}
+.badge{font-size:11px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:#111;margin-left:6px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
+.mode{padding:13px 6px;border-radius:14px;background:#fff;color:#111;border:1px solid var(--line);font-weight:700;font-size:15px;cursor:pointer}
+.mode.on{background:#111;color:#fff;border-color:#111}
+.modelabel{font-size:13px;color:var(--mut);margin-bottom:8px}
+.paynote{font-size:13px;color:var(--mut);line-height:1.5;background:#fafafa;border:1px solid var(--line);border-radius:14px;padding:12px}
+</style>
+</head>
+<body>
+<header><div class="logo">ॐ</div><h1>SUKOON</h1></header>
+<main>
+<section class="page on" id="p-home"><h2>Dhun</h2><div id="homeList"></div></section>
+<section class="page" id="p-search"><h2>Search</h2><input type="search" id="q" placeholder="Dhun khojo…"><div style="height:14px"></div><div id="searchList"></div></section>
+<section class="page" id="p-library"><h2>Library</h2><div id="libList"></div></section>
+<section class="page" id="p-premium"><h2>Premium</h2><div id="plans"></div>
+<div class="card"><b>Payment ho gaya? UTR dalo</b><p>UPI payment ke baad UTR number dalo, owner approve karega to Premium active hoga.</p>
+<input class="field" id="utrName" placeholder="Aapka naam" autocomplete="name">
+<select class="field" id="utrPlan"></select>
+<input class="field" id="utrNo" placeholder="UTR number" inputmode="numeric">
+<button class="goldbtn" id="utrSubmit">UTR Submit Karo</button><div class="msg" id="utrMsg"></div></div>
+<div class="card"><b>Admin Panel (Owner)</b><p>Sirf owner ke liye. Login password dalke andar ka system dekho — orders, Premium users aur payment settings.</p>
+<button class="ghostbtn" id="openAdmin">Admin Panel Kholo</button></div></section>
+<section class="page" id="p-download"><h2>Download</h2><div id="dlList"></div></section>
+<section class="page" id="p-admin"><h2>Admin Panel</h2><div id="adminBody"></div></section>
+</main>
+
+<div id="mini"><b id="miniTitle"></b><button class="playbtn" id="miniBtn">❚❚</button></div>
+
+<nav id="nav">
+<button data-p="home" class="on"><span class="ic">⌂</span>Home</button>
+<button data-p="search"><span class="ic">⌕</span>Search</button>
+<button data-p="library"><span class="ic">♥</span>Library</button>
+<button data-p="premium"><span class="ic">♛</span>Premium</button>
+<button data-p="download"><span class="ic">↓</span>Download</button>
+</nav>
+
+<script>
+const TRACKS=[
+{id:"om",name:"Om Shanti Dhun",sub:"Om Meditation",icon:"ॐ",g:"linear-gradient(140deg,#b45309,#f59e0b)",base:136.1},
+{id:"aarti",name:"Subah Ki Aarti",sub:"Devotional",icon:"🪔",g:"linear-gradient(140deg,#991b1b,#f97316)",base:146.8},
+{id:"bansuri",name:"Bansuri Dhyan",sub:"Meditation",icon:"🎋",g:"linear-gradient(140deg,#166534,#4ade80)",base:174.6},
+{id:"bowl",name:"Healing Bowls",sub:"Healing",icon:"◯",g:"linear-gradient(140deg,#713f12,#eab308)",base:196},
+{id:"gayatri",name:"Gayatri Dhun",sub:"Mantra",icon:"☀",g:"linear-gradient(140deg,#9a3412,#fbbf24)",base:164.8},
+{id:"sleep",name:"Deep Sleep Om",sub:"Sleep",icon:"☾",g:"linear-gradient(140deg,#1e3a8a,#818cf8)",base:110},
+{id:"shiv",name:"Shiv Dhyan",sub:"Devotional",icon:"🔱",g:"linear-gradient(140deg,#334155,#94a3b8)",base:123.5},
+{id:"krishna",name:"Krishna Bansuri",sub:"Devotional",icon:"🦚",g:"linear-gradient(140deg,#065f46,#2dd4bf)",base:185},
+{id:"yoga",name:"Yoga Nidra",sub:"Meditation",icon:"🧘",g:"linear-gradient(140deg,#581c87,#c084fc)",base:130.8},
+{id:"chakra",name:"Chakra Dhyan",sub:"Healing",icon:"✿",g:"linear-gradient(140deg,#831843,#f472b6)",base:155.6}
+];
+const $=s=>document.querySelector(s);
+let liked=JSON.parse(localStorage.getItem("sukoon2-liked")||"[]");
+function saveLiked(){localStorage.setItem("sukoon2-liked",JSON.stringify(liked))}
+function row(t,mode){
+ const d=document.createElement("div");d.className="row";
+ d.innerHTML=`<div class="art" style="background:${t.g}">${t.icon}</div><div class="t"><b>${t.name}</b><span>${t.sub}</span></div>`;
+ if(mode==="dl"){const b=document.createElement("button");b.className="dlbtn";b.textContent="Download";b.onclick=e=>{e.stopPropagation();downloadTrack(t)};d.appendChild(b);}
+ else{
+  const h=document.createElement("button");h.className="iconbtn"+(liked.includes(t.id)?" liked":"");h.textContent=liked.includes(t.id)?"♥":"♡";
+  h.onclick=e=>{e.stopPropagation();liked=liked.includes(t.id)?liked.filter(x=>x!==t.id):[...liked,t.id];saveLiked();renderAll();};
+  const p=document.createElement("button");p.className="playbtn";p.textContent=(cur&&cur.id===t.id&&playing)?"❚❚":"▶";
+  p.onclick=e=>{e.stopPropagation();toggle(t)};
+  d.append(h,p);d.onclick=()=>toggle(t);
+ }
+ return d;
+}
+function fill(el,list,mode){el.innerHTML="";if(!list.length){el.innerHTML='<div class="empty">Kuch nahi</div>';return}list.forEach(t=>el.appendChild(row(t,mode)))}
+function renderAll(){
+ fill($("#homeList"),TRACKS);
+ const q=$("#q").value.trim().toLowerCase();
+ fill($("#searchList"),TRACKS.filter(t=>(t.name+" "+t.sub).toLowerCase().includes(q)));
+ fill($("#libList"),TRACKS.filter(t=>liked.includes(t.id)));
+ fill($("#dlList"),TRACKS,"dl");
+}
+$("#q").addEventListener("input",renderAll);
+
+/* WebAudio generated dhun */
+let ctx,nodes=[],cur=null,playing=false;
+function stopNodes(){nodes.forEach(n=>{try{n.stop()}catch(e){}try{n.disconnect()}catch(e){}});nodes=[]}
+function startDhun(t){
+ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+ ctx.resume();stopNodes();
+ const master=ctx.createGain();master.gain.value=0.0001;master.connect(ctx.destination);
+ master.gain.exponentialRampToValueAtTime(0.16,ctx.currentTime+1.2);nodes.push(master);
+ [1,1.5,2,2.5].forEach((m,i)=>{
+  const o=ctx.createOscillator(),g=ctx.createGain(),lfo=ctx.createOscillator(),lg=ctx.createGain();
+  o.type=i<2?"sine":"triangle";o.frequency.value=t.base*m;
+  g.gain.value=i<2?0.5:0.12;lfo.frequency.value=0.07+i*0.03;lg.gain.value=g.gain.value*0.5;
+  lfo.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(master);o.start();lfo.start();nodes.push(o,lfo);
+ });
+}
+function toggle(t){
+ if(cur&&cur.id===t.id&&playing){stopNodes();playing=false;}
+ else{cur=t;startDhun(t);playing=true;}
+ $("#mini").classList.add("on");$("#miniTitle").textContent=t.name;
+ $("#miniBtn").textContent=playing?"❚❚":"▶";renderAll();
+}
+$("#miniBtn").onclick=()=>{if(cur)toggle(cur)};
+
+/* Download: 15s WAV render */
+async function downloadTrack(t){
+ const sr=44100,len=15,off=new OfflineAudioContext(1,sr*len,sr);
+ const master=off.createGain();master.gain.value=0.2;master.connect(off.destination);
+ [1,1.5,2,2.5].forEach((m,i)=>{const o=off.createOscillator(),g=off.createGain();o.type=i<2?"sine":"triangle";o.frequency.value=t.base*m;g.gain.value=i<2?0.5:0.12;o.connect(g);g.connect(master);o.start();o.stop(len);});
+ const buf=await off.startRendering(),ch=buf.getChannelData(0);
+ const ab=new ArrayBuffer(44+ch.length*2),v=new DataView(ab);
+ const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ ws(0,"RIFF");v.setUint32(4,36+ch.length*2,true);ws(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,"data");v.setUint32(40,ch.length*2,true);
+ for(let i=0;i<ch.length;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,ch[i]))*32767,true);
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ab],{type:"audio/wav"}));a.download=t.name.replaceAll(" ","-")+".wav";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+
+/* Premium + payment modes — UPI ID code me add NAHI hai.
+   Admin Panel > Payment Settings se owner baad me apni UPI ID daalega,
+   tab UPI pay buttons chalu honge. Card/Net Banking/Wallet ke liye
+   payment gateway connect karna hoga, abhi sirf mode dikhta hai. */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let settings=Object.assign({upi:"",payee:"",prices:[149,299,999]},JSON.parse(localStorage.getItem("sukoon2-settings")||"null")||{});
+function saveSettings(){localStorage.setItem("sukoon2-settings",JSON.stringify(settings))}
+function plans(){return[{n:"Premium",a:+settings.prices[0]||149,per:"/ month"},{n:"AutoPay Subscription",a:+settings.prices[1]||299,per:"/ month"},{n:"Premium Yearly",a:+settings.prices[2]||999,per:"/ year"}]}
+function upiLinks(a){
+ const q=`pa=${encodeURIComponent(settings.upi)}&pn=${encodeURIComponent(settings.payee||"Sukoon")}&am=${a}.00&cu=INR&tn=${encodeURIComponent("Sukoon Premium")}`;
+ return [["PhonePe",`phonepe://pay?${q}`],["Paytm",`paytmmp://pay?${q}`],["Google Pay",`tez://upi/pay?${q}`],["Koi aur UPI",`upi://pay?${q}`]];
+}
+const MODES=[["upi","UPI"],["card","Card"],["netbanking","Net Banking"],["wallet","Wallet"]];
+let payMode={};
+function payArea(p,i){
+ const mode=payMode[i]||"upi";
+ if(mode==="upi"){
+  if(settings.upi) return `<div class="pay">${upiLinks(p.a).map(([n,u],j)=>`<a class="${j>1?"alt":""}" href="${u}">${n}</a>`).join("")}</div>`;
+  return `<div class="paynote">UPI payment mode chuna gaya hai, lekin UPI ID abhi add nahi hai. Owner Admin Panel se UPI ID add karega to yahin se payment chalu ho jayega.</div>`;
+ }
+ const label=MODES.find(m=>m[0]===mode)[1];
+ return `<div class="paynote">${label} payment mode chuna gaya hai. Ye mode payment gateway connect hone par chalu hoga.</div>`;
+}
+function renderPlans(){
+ $("#plans").innerHTML=plans().map((p,i)=>`<div class="plan"><b>${p.n}</b><div class="price">₹${p.a}</div><div class="per">₹${p.a} ${p.per}</div><div class="modelabel">Payment Mode chuno</div><div class="modes">${MODES.map(([v,n])=>`<button class="mode${(payMode[i]||"upi")===v?" on":""}" data-plan="${i}" data-mode="${v}">${n}</button>`).join("")}</div>${payArea(p,i)}</div>`).join("");
+ document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{payMode[b.dataset.plan]=b.dataset.mode;renderPlans()});
+ $("#utrPlan").innerHTML=plans().map((p,i)=>`<option value="${i}">${p.n} — ₹${p.a}</option>`).join("");
+}
+renderPlans();
+
+/* Orders (UTR) — server nahi hai, order isi browser me save hota hai */
+let orders=JSON.parse(localStorage.getItem("sukoon2-orders")||"[]");
+function saveOrders(){localStorage.setItem("sukoon2-orders",JSON.stringify(orders))}
+$("#utrSubmit").onclick=()=>{
+ const name=$("#utrName").value.trim(),utr=$("#utrNo").value.trim(),p=plans()[+$("#utrPlan").value],m=$("#utrMsg");
+ if(!name||utr.length<6){m.className="msg err";m.textContent="Naam aur sahi UTR number dalo.";return}
+ orders.unshift({id:Date.now(),name,plan:p.n,amount:p.a,utr,status:"pending",at:new Date().toLocaleString("hi-IN")});
+ saveOrders();$("#utrNo").value="";
+ m.className="msg ok";m.textContent="UTR mil gaya. Owner approve karega to Premium active hoga.";
+};
+
+/* Admin Panel — owner login password (hash isi browser me, password kahin likha nahi jata) */
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function hashPw(pw,saltHex){
+ const salt=saltHex?Uint8Array.from(saltHex.match(/../g).map(h=>parseInt(h,16))):crypto.getRandomValues(new Uint8Array(16));
+ const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:100000,hash:"SHA-256"},key,256);
+ return{salt:hex(salt),hash:hex(bits)};
+}
+const adminCfg=()=>JSON.parse(localStorage.getItem("sukoon2-admin")||"null");
+const isAdmin=()=>sessionStorage.getItem("sukoon2-admin-session")==="1";
+function showPage(name){
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x.dataset.p===name));
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));
+ $("#p-"+name).classList.add("on");window.scrollTo(0,0);
+}
+$("#openAdmin").onclick=()=>{showPage("admin");renderAdmin()};
+function renderAdmin(){
+ const body=$("#adminBody"),cfg=adminCfg();
+ if(!cfg){
+  body.innerHTML=`<div class="card"><b>Pehli baar — Owner password set karo</b><p>Apna chuna hua password do baar dalo. Phir har baar yahi password login me lagega. Password kahin likha nahi jayega, sirf uska hash isi browser me save hoga.</p>
+  <input class="field" type="password" id="admPw1" placeholder="Naya password" autocomplete="new-password">
+  <input class="field" type="password" id="admPw2" placeholder="Password phir se dalo" autocomplete="new-password">
+  <button class="goldbtn" id="admSet">Password Set Karo</button><div class="msg" id="admMsg"></div></div>`;
+  $("#admSet").onclick=async()=>{
+   const a=$("#admPw1").value,b=$("#admPw2").value,m=$("#admMsg");
+   if(a.length<6){m.className="msg err";m.textContent="Password kam se kam 6 akshar ka rakho.";return}
+   if(a!==b){m.className="msg err";m.textContent="Dono password ek jaise nahi hain.";return}
+   localStorage.setItem("sukoon2-admin",JSON.stringify(await hashPw(a)));
+   sessionStorage.setItem("sukoon2-admin-session","1");renderAdmin();
+  };
+  return;
+ }
+ if(!isAdmin()){
+  body.innerHTML=`<div class="card"><b>Owner Login</b><p>Admin panel kholne ke liye apna password dalo.</p>
+  <input class="field" type="password" id="admPw" placeholder="Password" autocomplete="current-password">
+  <button class="goldbtn" id="admLogin">Login Karo</button><div class="msg" id="admMsg"></div></div>`;
+  $("#admLogin").onclick=async()=>{
+   const m=$("#admMsg"),lock=JSON.parse(localStorage.getItem("sukoon2-admin-lock")||'{"fails":0,"until":0}');
+   if(Date.now()<lock.until){m.className="msg err";m.textContent="Bahut galat koshish hui. 5 minute baad phir try karo.";return}
+   const got=await hashPw($("#admPw").value,cfg.salt);
+   if(got.hash===cfg.hash){localStorage.removeItem("sukoon2-admin-lock");sessionStorage.setItem("sukoon2-admin-session","1");renderAdmin();}
+   else{
+    lock.fails++;if(lock.fails>=5){lock.until=Date.now()+5*60*1000;lock.fails=0}
+    localStorage.setItem("sukoon2-admin-lock",JSON.stringify(lock));
+    m.className="msg err";m.textContent="Password galat hai.";
+   }
+  };
+  return;
+ }
+ const pending=orders.filter(o=>o.status==="pending"),approved=orders.filter(o=>o.status==="approved");
+ const total=approved.reduce((s,o)=>s+(+o.amount||0),0);
+ body.innerHTML=`
+ <div class="stats">
+  <div class="stat"><span>Total Orders</span><b>${orders.length}</b></div>
+  <div class="stat"><span>Pending Payment</span><b>${pending.length}</b></div>
+  <div class="stat"><span>Premium Users</span><b>${approved.length}</b></div>
+  <div class="stat"><span>Kul Payment</span><b>₹${total}</b></div>
+ </div>
+ <div class="card"><b>Orders / UTR</b>${orders.length?"":'<p>Abhi koi order nahi hai.</p>'}
+ ${orders.map(o=>`<div class="order"><b>${esc(o.name)}</b><span class="badge">${esc(o.status)}</span>
+  <small>${esc(o.plan)} — ₹${esc(o.amount)} · UTR: ${esc(o.utr)}</small><small>${esc(o.at)}</small>
+  ${o.status==="pending"?`<div class="acts"><button class="approve" data-approve="${o.id}">Approve</button><button class="reject" data-reject="${o.id}">Reject</button></div>`:""}
+ </div>`).join("")}</div>
+ <div class="card"><b>Payment Settings</b><p>UPI ID abhi add nahi hai — jab chaho yahan apni UPI ID aur naam daal do, UPI payment chalu ho jayega. Plan ke daam bhi yahin se badlo. Server nahi hai, isliye ye settings aur orders isi phone/browser me rehte hain.</p>
+ <input class="field" id="setUpi" value="${esc(settings.upi)}" placeholder="UPI ID (abhi add nahi hai)">
+ <input class="field" id="setPayee" value="${esc(settings.payee)}" placeholder="Payment par dikhne wala naam">
+ <input class="field" id="setP0" type="number" value="${esc(settings.prices[0])}" placeholder="Premium ₹/month">
+ <input class="field" id="setP1" type="number" value="${esc(settings.prices[1])}" placeholder="AutoPay ₹/month">
+ <input class="field" id="setP2" type="number" value="${esc(settings.prices[2])}" placeholder="Yearly ₹/year">
+ <button class="goldbtn" id="setSave">Settings Save Karo</button><div class="msg" id="setMsg"></div></div>
+ <div class="card"><b>Password Badlo</b>
+ <input class="field" type="password" id="admNew1" placeholder="Naya password" autocomplete="new-password">
+ <input class="field" type="password" id="admNew2" placeholder="Naya password phir se" autocomplete="new-password">
+ <button class="ghostbtn" id="admChange">Password Badal Do</button><div class="msg" id="admMsg"></div>
+ <button class="ghostbtn" id="admLogout">Logout</button></div>`;
+ body.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>{orders.find(o=>o.id==b.dataset.approve).status="approved";saveOrders();renderAdmin()});
+ body.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>{orders.find(o=>o.id==b.dataset.reject).status="rejected";saveOrders();renderAdmin()});
+ $("#setSave").onclick=()=>{
+  settings={upi:$("#setUpi").value.trim(),payee:$("#setPayee").value.trim(),prices:[$("#setP0").value,$("#setP1").value,$("#setP2").value].map(v=>Math.max(1,+v||1))};
+  saveSettings();renderPlans();
+  const m=$("#setMsg");m.className="msg ok";m.textContent="Settings save ho gayi.";
+ };
+ $("#admChange").onclick=async()=>{
+  const a=$("#admNew1").value,b=$("#admNew2").value,m=$("#admMsg");
+  if(a.length<6||a!==b){m.className="msg err";m.textContent="Naya password 6+ akshar ka aur dono ek jaise rakho.";return}
+  localStorage.setItem("sukoon2-admin",JSON.stringify(await hashPw(a)));
+  m.className="msg ok";m.textContent="Password badal gaya.";
+ };
+ $("#admLogout").onclick=()=>{sessionStorage.removeItem("sukoon2-admin-session");renderAdmin()};
+}
+
+/* Nav */
+document.querySelectorAll("#nav button[data-p]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));
+ $("#p-"+b.dataset.p).classList.add("on");window.scrollTo(0,0);
+});
+
+renderAll();
+</script>
+</body>
+</html>
